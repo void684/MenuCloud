@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MenuCloud — Digital Menus for Modern Restaurants</title>
+<meta name="description" content="Create beautiful QR code menus for your restaurant with MenuCloud. Update dishes, prices and photos anytime.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0b0e0c;
+  --panel:#131814;
+  --panel2:#19221b;
+  --green:#b8f36b;
+  --text:#f5f7f3;
+  --muted:#9aa59b;
+  --border:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:"DM Sans",sans-serif;line-height:1.6;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(1160px,90%);margin:auto}
+nav{
+  position:sticky;top:0;z-index:20;
+  background:rgba(11,14,12,.86);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{height:76px;display:flex;align-items:center;justify-content:space-between}
+.logo{font:700 25px "Space Grotesk";letter-spacing:-1.3px}
+.logo span{color:var(--green)}
+.nav-links{display:flex;gap:30px;align-items:center;color:var(--muted);font-size:14px}
+.nav-links a:hover{color:var(--green)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:13px 21px;border-radius:9px;font-weight:700;
+  transition:.25s;cursor:pointer;border:1px solid transparent;
+}
+.btn-primary{background:var(--green);color:#10150d}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 35px #b8f36b30}
+.btn-outline{border-color:var(--border);color:var(--text)}
+.btn-outline:hover{border-color:var(--green);color:var(--green)}
+.hero{padding:105px 0 90px;position:relative;overflow:hidden}
+.hero:before{
+  content:"";position:absolute;width:600px;height:600px;
+  background:#b8f36b12;filter:blur(100px);border-radius:50%;
+  top:-220px;right:-180px;pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center}
+.eyebrow{
+  color:var(--green);font-size:12px;font-weight:800;
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;
+}
+h1,h2,h3{font-family:"Space Grotesk";line-height:1.12}
+h1{font-size:clamp(45px,6vw,76px);letter-spacing:-3.5px;margin-bottom:25px}
+h1 span{color:var(--green)}
+.hero-copy{max-width:550px;color:var(--muted);font-size:17px;margin-bottom:30px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-note{margin-top:24px;color:#879188;font-size:12px}
+.preview{
+  background:linear-gradient(145deg,#1b261c,#111713);
+  border:1px solid #344234;border-radius:22px;padding:18px;
+  box-shadow:0 35px 100px #0008;transform:rotate(1deg);
+}
+.preview-top{display:flex;justify-content:space-between;align-items:center;padding:8px 5px 18px}
+.preview-brand{font:700 17px "Space Grotesk"}
+.live{color:var(--green);font-size:11px}
+.menu-card{background:#f5f1e8;color:#222;border-radius:14px;padding:22px}
+.menu-card small{color:#777}
+.menu-card h3{font-size:27px;margin:5px 0 18px}
+.food-item{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:13px 0;border-bottom:1px solid #dedbd3;font-size:14px;
+}
+.food-item:last-child{border:0}
+.food-price{font-weight:800}
+.food-tag{font-size:10px;color:#78816f}
+.food-emoji{font-size:24px;margin-right:10px}
+.menu-left{display:flex;align-items:center}
+section{padding:90px 0}
+.section-head{text-align:center;max-width:680px;margin:0 auto 48px}
+.section-head h2{font-size:clamp(34px,4vw,49px);letter-spacing:-1.8px;margin-bottom:15px}
+.section-head p{color:var(--muted)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.feature{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:16px;padding:26px;transition:.3s;
+}
+.feature:hover{transform:translateY(-6px);border-color:#b8f36b70}
+.feature-icon{font-size:28px;margin-bottom:18px}
+.feature h3{font-size:19px;margin-bottom:9px}
+.feature p{color:var(--muted);font-size:14px}
+.how{background:#101511}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.step-number{font:700 42px "Space Grotesk";color:var(--green);margin-bottom:13px}
+.step h3{font-size:20px;margin-bottom:10px}
+.step p{color:var(--muted);font-size:14px}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.price-card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:18px;padding:30px;position:relative;
+}
+.price-card.popular{border:1px solid var(--green);background:linear-gradient(160deg,#1b281a,#131814)}
+.popular-label{
+  position:absolute;top:-13px;right:20px;background:var(--green);
+  color:#111;padding:5px 12px;border-radius:20px;
+  font-size:10px;font-weight:900;letter-spacing:.5px;
+}
+.plan-name{font:700 22px "Space Grotesk"}
+.plan-desc{color:var(--muted);font-size:13px;margin:8px 0 20px;min-height:42px}
+.price{font:700 43px "Space Grotesk";letter-spacing:-2px}
+.price small{font:400 14px "DM Sans";color:var(--muted);letter-spacing:0}
+.price-note{color:var(--muted);font-size:12px;margin-bottom:23px}
+.price-card ul{list-style:none;margin:22px 0 27px}
+.price-card li{font-size:13px;color:#d5ddd5;padding:9px 0;border-bottom:1px solid var(--border)}
+.price-card li:before{content:"✓";color:var(--green);font-weight:900;margin-right:10px}
+.price-card .btn{width:100%}
+.planned{color:#b7c0b7;font-size:11px}
+.faq-list{max-width:760px;margin:auto}
+details{border-bottom:1px solid var(--border);padding:20px 0}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:15px}
+summary:after{content:"+";color:var(--green);font-size:21px}
+details[open] summary:after{content:"−"}
+details p{color:var(--muted);padding-top:13px;font-size:14px}
+.cta{
+  background:linear-gradient(120deg,#b8f36b,#d8ff9e);
+  color:#11180d;border-radius:22px;padding:55px;
+  display:flex;justify-content:space-between;align-items:center;gap:25px;
+}
+.cta h2{font-size:clamp(30px,4vw,44px);letter-spacing:-1.5px}
+.cta p{color:#35432e;margin-top:10px}
+.cta .btn{background:#11180d;color:white;white-space:nowrap}
+footer{padding:40px 0;border-top:1px solid var(--border);margin-top:80px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer-copy{color:var(--muted);font-size:12px;margin-top:9px}
+.footer-links{display:flex;gap:20px;color:var(--muted);font-size:13px}
+.whatsapp{
+  position:fixed;right:22px;bottom:22px;z-index:30;
+  background:#25d366;color:#062b12;width:55px;height:55px;
+  border-radius:50%;display:grid;place-items:center;
+  font-size:25px;box-shadow:0 8px 30px #0008;
+  transition:.2s;
+}
+.whatsapp:hover{transform:scale(1.1)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:850px){
+ .hero-grid{grid-template-columns:1fr}
+ .hero{padding:75px 0}
+ .features,.pricing-grid,.steps{grid-template-columns:1fr}
+ .price-card.popular{order:-1}
+ .cta{padding:35px;display:block}
+ .cta .btn{margin-top:22px}
+}
+@media(max-width:600px){
+ .nav-inner{height:65px}
+ .nav-links{gap:13px;font-size:12px}
+ .nav-links .nav-optional{display:none}
+ .nav-inner>.btn{padding:9px 12px;font-size:12px}
+ h1{letter-spacing:-2px}
+ section{padding:65px 0}
+ .hero-copy{font-size:15px}
+ .preview{padding:10px}
+ .menu-card{padding:16px}
+ .footer-inner{display:block}
+ .footer-links{margin-top:18px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a class="logo" href="#">Menu<span>Cloud</span>.</a>
+    <div class="nav-links">
+      <a href="#features" class="nav-optional">Features</a>
+      <a href="#how" class="nav-optional">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq" class="nav-optional">FAQ</a>
+    </div>
+    <a class="btn btn-primary" href="#pricing">Get Started ↗</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <div class="eyebrow">The smarter way to serve</div>
+      <h1>Your menu.<br>Your style.<br><span>One QR code.</span></h1>
+      <p class="hero-copy">
+        Give your customers a beautiful digital menu. Let them scan, explore
+        and discover your food — while you manage everything from one simple dashboard.
+      </p>
+      <div class="hero-actions">
+        <a href="#pricing" class="btn btn-primary">Explore Plans ↗</a>
+        <a href="#how" class="btn btn-outline">See how it works</a>
+      </div>
+      <p class="hero-note">No printing. No outdated menus. Just smarter dining.</p>
+    </div>
+
+    <div class="preview reveal">
+      <div class="preview-top">
+        <div class="preview-brand">🍃 The Green Table</div>
+        <div class="live">● DIGITAL MENU</div>
+      </div>
+      <div class="menu-card">
+        <small>FRESH • LOCAL • DELICIOUS</small>
+        <h3>Our Menu</h3>
+        <div class="food-item">
+          <div class="menu-left"><span class="food-emoji">🍔</span><div><b>Classic Burger</b><br><span class="food-tag">House favourite</span></div></div>
+          <span class="food-price">₹199</span>
+        </div>
+        <div class="food-item">
+          <div class="menu-left"><span class="food-emoji">🍕</span><div><b>Margherita Pizza</b><br><span class="food-tag">Fresh mozzarella</span></div></div>
+          <span class="food-price">₹249</span>
+        </div>
+        <div class="food-item">
+          <div class="menu-left"><span class="food-emoji">☕</span><div><b>Cold Coffee</b><br><span class="food-tag">Customer favourite</span></div></div>
+          <span class="food-price">₹129</span>
+        </div>
+        <div class="food-item">
+          <div class="menu-left"><span class="food-emoji">🍟</span><div><b>French Fries</b><br><span class="food-tag">Crispy & golden</span></div></div>
+          <span class="food-price">₹99</span>
+        </div>
+        <div class="food-item">
+          <div class="menu-left"><span class="food-emoji">🍫</span><div><b>Chocolate Brownie</b><br><span class="food-tag">Sweet ending</span></div></div>
+          <span class="food-price">₹149</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Everything you need</div>
+      <h2>A better menu experience.</h2>
+      <p>Simple tools that help restaurants manage their menus and give customers a smoother experience.</p>
+    </div>
+    <div class="features">
+      <article class="feature reveal"><div class="feature-icon">📱</div><h3>QR Code Menu</h3><p>Customers scan a QR code and open your digital menu on their phones.</p></article>
+      <article class="feature reveal"><div class="feature-icon">⚡</div><h3>Instant Updates</h3><p>Change item names, prices and availability without printing new menus.</p></article>
+      <article class="feature reveal"><div class="feature-icon">🎨</div><h3>Your Restaurant's Style</h3><p>Present your restaurant and menu with a clean, attractive digital experience.</p></article>
+      <article class="feature reveal"><div class="feature-icon">🍽️</div><h3>Organised Categories</h3><p>Keep starters, main courses, drinks and desserts easy to explore.</p></article>
+      <article class="feature reveal"><div class="feature-icon">📸</div><h3>Food Photos</h3><p>Showcase your dishes with descriptions and photos where your plan supports them.</p></article>
+      <article class="feature reveal"><div class="feature-icon">📊</div><h3>Manage in One Place</h3><p>Use a central dashboard to manage your menu instead of editing printed copies.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Three simple steps</div>
+      <h2>From setup to scan.</h2>
+      <p>Getting your restaurant onto a digital menu can be simple.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="step-number">01</div><h3>Set up your menu</h3><p>Add your restaurant name, categories, dishes and prices.</p></div>
+      <div class="step reveal"><div class="step-number">02</div><h3>Get your QR code</h3><p>Generate a QR code that points customers to your online menu.</p></div>
+      <div class="step reveal"><div class="step-number">03</div><h3>Let customers scan</h3><p>Place the QR code on tables, counters or printed displays.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Simple, transparent pricing</div>
+      <h2>Choose your growth plan.</h2>
+      <p>Start small, upgrade when your restaurant needs more.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <article class="price-card reveal">
+        <div class="plan-name">Starter</div>
+        <p class="plan-desc">Everything you need to start your digital menu.</p>
+        <div class="price">₹199 <small>/ month</small></div>
+        <div class="price-note">Simple and affordable.</div>
+        <a class="btn btn-outline" href="https://wa.me/919418183027?text=Hi%20MenuCloud!%20I%20am%20interested%20in%20the%20Starter%20plan%20at%20Rs%20199%20per%20month.">Choose Starter</a>
+        <ul>
+          <li>1 restaurant</li>
+          <li>Up to 30 menu items</li>
+          <li>QR code menu</li>
+          <li>Edit item names and prices</li>
+          <li>Mobile-friendly menu</li>
+          <li>Basic support</li>
+        </ul>
+      </article>
+
+      <article class="price-card popular reveal">
+        <div class="popular-label">MOST POPULAR</div>
+        <div class="plan-name">Professional</div>
+        <p class="plan-desc">More flexibility for growing restaurants.</p>
+        <div class="price">₹499 <small>/ month</small></div>
+        <div class="price-note">Our recommended plan.</div>
+        <a class="btn btn-primary" href="https://wa.me/919418183027?text=Hi%20MenuCloud!%20I%20am%20interested%20in%20the%20Professional%20plan%20at%20Rs%20499%20per%20month.">Choose Professional ↗</a>
+        <ul>
+          <li>Everything in Starter</li>
+          <li>Unlimited menu items</li>
+          <li>Unlimited categories</li>
+          <li>Item availability controls</li>
+          <li>Dish descriptions and photos</li>
+          <li>Restaurant branding</li>
+          <li>Priority support</li>
+        </ul>
+      </article>
+
+      <article class="price-card reveal">
+        <div class="plan-name">Business</div>
+        <p class="plan-desc">For restaurants planning to scale.</p>
+        <div class="price">₹999 <small>/ month</small></div>
+        <div class="price-note">Advanced capabilities.</div>
+        <a class="btn btn-outline" href="https://wa.me/919418183027?text=Hi%20MenuCloud!%20I%20am%20interested%20in%20the%20Business%20plan%20at%20Rs%20999%20per%20month.">Choose Business</a>
+        <ul>
+          <li>Everything in Professional</li>
+          <li>Multiple branches <span class="planned">(planned)</span></li>
+          <li>Staff accounts <span class="planned">(planned)</span></li>
+          <li>Advanced analytics <span class="planned">(planned)</span></li>
+          <li>Advanced branding</li>
+          <li>Dedicated onboarding</li>
+          <li>Priority assistance</li>
+        </ul>
+      </article>
+    </div>
+    <p style="text-align:center;color:var(--muted);font-size:12px;margin-top:22px">
+      Pricing and feature availability should be confirmed before purchase. Features marked planned are not currently available.
+    </p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Questions?</div>
+      <h2>Good to know.</h2>
+    </div>
+    <div class="faq-list reveal">
+      <details><summary>What is MenuCloud?</summary><p>MenuCloud is a digital menu platform concept that helps restaurants present their menus through QR codes.</p></details>
+      <details><summary>Do customers need an app?</summary><p>No special app is intended to be required. Customers can open a QR-linked menu in their phone browser.</p></details>
+      <details><summary>Can I change prices later?</summary><p>The MenuCloud dashboard prototype supports editing menu prices. A production account-based service still needs to be deployed.</p></details>
+      <details><summary>How do I get started?</summary><p>Choose a plan and contact us on WhatsApp. We can discuss your restaurant's requirements and setup.</p></details>
+      <details><summary>Are all Business plan features ready?</summary><p>No. Multiple branches, staff accounts and advanced analytics are planned features and should not be treated as available yet.</p></details>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta reveal">
+      <div>
+        <h2>Ready to modernise your menu?</h2>
+        <p>Let's bring your restaurant's menu online.</p>
+      </div>
+      <a class="btn" href="https://wa.me/919418183027?text=Hi%20MenuCloud!%20I%20want%20to%20get%20started%20with%20a%20digital%20menu.">Chat on WhatsApp ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <a class="logo" href="#">Menu<span>Cloud</span>.</a>
+      <p class="footer-copy">Digital menus for modern restaurants.</p>
+      <p class="footer-copy">© <span id="year"></span> MenuCloud. All rights reserved.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="mailto:sram31794@gmail.com">Email us</a>
+      <a href="https://wa.me/919418183027">WhatsApp</a>
+    </div>
+  </div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/919418183027?text=Hi%20MenuCloud!" aria-label="Chat on WhatsApp">✆</a>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold: 0.12});
+
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
